@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="CafFolio — Caffen is an illustrator, concept artist, game artist and character designer. Many styles. One cinematic eye.">
+  <title>CafFolio — Caffen · Cinematic art</title>
+
+  <!-- Fonts: elegant serif for wordmark/titles, clean sans for body and UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       1. DESIGN TOKENS — edit everything here, in one place
+       ================================================================ */
+    :root {
+      /* Colour (dark, minimal mood) */
+      --page-bg: #1A1A19;
+      --surface: #252524;
+      --card-blue: #BFD9EC;
+      --card-lavender: #D6D2E8;
+      --card-blush: #F4C9C4;
+      --card-green: #D3E6BF;
+      --card-peach: #EBD6C8;
+      --text: #F0EFEC;
+      --heading: #F0EFEC;
+      --muted: #C3C2B7;
+      --accent-coral: #DB6B6B;
+      --cafdex-teal: #1D9E75; /* CafDex only — coding section, distinct from art sections */
+
+      /* Type */
+      --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+      --font-sans: "DM Sans", "Segoe UI", Inter, system-ui, -apple-system, Arial, sans-serif;
+      --fs-body: 16px;
+      --fs-label: 13px;
+      --fs-eyebrow: 13px;
+      --fs-wordmark-part: clamp(40px, 9vw, 72px);
+      --fs-active-name: clamp(24px, 4vw, 32px);
+
+      /* Space scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 */
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 12px;
+      --s-4: 16px;
+      --s-5: 24px;
+      --s-6: 32px;
+      --s-7: 48px;
+
+      /* Shape & motion (all transitions under 300ms) */
+      --radius: 12px;
+      --pill: 999px;
+      --transition: 200ms ease;
+      --transition-long: 280ms ease;
+      --max-width: 1120px;
+    }
+
+    /* ================================================================
+       2. BASE / RESET
+       ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; background: none; border: none; color: inherit; padding: 0; }
+    :focus-visible {
+      outline: 3px solid var(--heading);
+      outline-offset: 3px;
+      border-radius: var(--s-1);
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; top: -100px; left: var(--s-4); z-index: 100;
+      background: var(--heading); color: var(--page-bg);
+      padding: var(--s-2) var(--s-4); border-radius: var(--radius);
+    }
+    .skip-link:focus { top: var(--s-2); }
+    .container {
+      width: min(100% - (var(--s-5) * 2), var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* ================================================================
+       3. SHARED HEADER — dark strip, reused on every page
+       ================================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid color-mix(in srgb, var(--heading) 25%, transparent);
+      background: var(--page-bg);
+    }
+    .header-inner {
+      display: flex; align-items: center; gap: var(--s-4);
+      min-height: 64px;
+      padding-block: var(--s-3);
+    }
+    .wordmark-home {
+      display: flex; align-items: center; gap: var(--s-3);
+      text-decoration: none;
+    }
+    .monogram {
+      display: grid; place-items: center;
+      width: 40px; height: 40px;
+      border: 1px solid var(--heading);
+      border-radius: 50%;
+      color: var(--heading);
+      font-family: var(--font-serif);
+      font-size: 22px; line-height: 1;
+      transition: background var(--transition), color var(--transition);
+    }
+    .wordmark-home .monogram:hover { background: var(--heading); color: var(--page-bg); }
+    .wordmark-home .label {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(18px, 3vw, 22px);
+      color: var(--heading);
+    }
+    .header-nav { margin-left: auto; }
+    .nav-list { display: none; align-items: center; gap: var(--s-3); list-style: none; margin: 0; padding: 0; }
+    .nav-link {
+      display: inline-block;
+      padding: 9px var(--s-4);
+      border-radius: var(--pill);
+      text-decoration: none;
+      font-size: 15px; font-weight: 500;
+      color: color-mix(in srgb, var(--text) 85%, transparent);
+      transition: color var(--transition);
+    }
+    .nav-link:hover { color: var(--text); }
+    .nav-link--cta {
+      background: var(--card-blush);
+      color: var(--page-bg);
+      font-weight: 700;
+    }
+    .nav-link--cta:hover { background: #e8b5b1; transform: translateY(-1px); }
+    .nav-link--cafdex {
+      background: color-mix(in srgb, var(--card-green) 70%, var(--page-bg));
+      color: var(--page-bg);
+      font-weight: 700;
+    }
+    .nav-link--cafdex:hover { background: var(--card-green); transform: translateY(-1px); }
+    .menu-toggle {
+      display: grid; place-items: center;
+      width: 40px; height: 40px;
+      margin-left: auto;
+      border: 1px solid var(--heading);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--heading);
+      cursor: pointer;
+    }
+    .menu-toggle svg { width: 20px; height: 20px; }
+    .menu-panel {
+      position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+      background: var(--page-bg);
+      border: 1px solid color-mix(in srgb, var(--heading) 20%, transparent);
+      border-radius: var(--radius);
+      max-height: 0; opacity: 0; overflow: hidden;
+      transform: translateY(-8px); pointer-events: none;
+      transition: max-height var(--transition-long), opacity var(--transition), transform var(--transition-long);
+    }
+    .site-header[data-menu="open"] .menu-panel {
+      max-height: 320px; opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    .menu-panel .nav-list {
+      display: flex; flex-direction: column; align-items: stretch;
+      gap: var(--s-2); padding: var(--s-3);
+    }
+    .menu-panel .nav-link { text-align: center; padding-block: 12px; }
+
+    /* ================================================================
+       4. HERO — wordmark split around art, minimal dark look
+       ================================================================ */
+    .hero {
+      position: relative;
+      padding-block: clamp(var(--s-6), 8vw, var(--s-7)) var(--s-4);
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: var(--fs-eyebrow);
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-main {
+      display: flex; align-items: center; justify-content: center;
+      gap: clamp(var(--s-4), 6vw, var(--s-7));
+      margin-top: var(--s-5);
+      flex-wrap: wrap;
+    }
+    .wm-part {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: var(--fs-wordmark-part);
+      letter-spacing: -.04em;
+      line-height: 1;
+      color: var(--heading);
+    }
+    /* REPLACE PLACEHOLDER ART: character artwork goes between Caf and Folio.
+       Example: <img class="hero-art" src="assets/character.png" alt="Caffen character artwork"> */
+    .art-placeholder {
+      width: clamp(120px, 20vw, 180px);
+      height: clamp(120px, 20vw, 180px);
+      border: 1px dashed color-mix(in srgb, var(--heading) 40%, transparent);
+      border-radius: var(--radius);
+      color: color-mix(in srgb, var(--heading) 45%, transparent);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      display: grid; place-items: center;
+    }
+    .tagline {
+      margin-top: var(--s-3);
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--heading);
+    }
+    .tagline span { color: var(--accent-coral); }
+
+    /* ================================================================
+       5. CATEGORY CAROUSEL — fanned hand of pastel cards
+       ================================================================ */
+    .carousel-section { padding-bottom: clamp(var(--s-7), 9vw, 96px); }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: var(--fs-title);
+      line-height: 1.15;
+      color: var(--heading);
+      margin-bottom: var(--s-2);
+    }
+    .section-intro { color: var(--muted); }
+
+    .carousel { position: relative; }
+    .carousel-stage {
+      position: relative;
+      height: 420px;
+      margin-top: var(--s-6);
+      display: flex; align-items: flex-end; justify-content: center; gap: 0;
+    }
+    .cat-card {
+      --card-w: 140px;
+      --card-h: 200px;
+      --r: 0deg;
+      --x: 0px;
+      --y: 0px;
+      --s: 1;
+      --z: 0;
+      position: absolute;
+      bottom: 28px;
+      z-index: var(--z);
+      width: var(--card-w); height: var(--card-h);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transform-origin: 50% 100%;
+      transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)) scale(var(--s));
+      transition: transform var(--transition-long), opacity var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .cat-card[data-step="-2"] { --x: -220px; --y: 30px; --r: -12deg; --s: .88; --z: 1; opacity: .85; }
+    .cat-card[data-step="-1"] { --x: -100px; --y: 12px; --r: -7deg; --s: .94; --z: 2; opacity: .92; }
+    .cat-card[data-step="0"]  { --y: -26px; --z: 5; border: 1px solid var(--heading); }
+    .cat-card[data-step="1"]  { --x: 100px; --y: 12px; --r: 7deg; --s: .94; --z: 2; opacity: .92; }
+    .cat-card[data-step="2"]  { --x: 220px; --y: 30px; --r: 12deg; --s: .88; --z: 1; opacity: .85; }
+    .cat-card:hover { z-index: 7; }
+
+    .cat-card__icon {
+      width: 20px; height: 20px;
+      margin: var(--s-3);
+      align-self: flex-start;
+      border: 1px solid color-mix(in srgb, var(--heading) 35%, transparent);
+      border-radius: var(--s-1);
+      color: var(--heading);
+    }
+    .cat-card__icon svg { width: 100%; height: 100%; display: block; }
+    /* REPLACE PLACEHOLDER COVERS: optional <img class="cat-card__cover"> goes inside each card */
+    .cat-card__cover {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .cat-card__name {
+      margin-top: auto;
+      padding: var(--s-3);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .cat-card[data-step="0"] .cat-card__name { font-size: 20px; font-weight: 600; }
+    .cat-card:not([data-step="0"]) .cat-card__name { font-size: 16px; opacity: .9; }
+    .cat-card__number {
+      position: absolute; top: var(--s-3); right: var(--s-3);
+      font-size: 11px; font-weight: 700;
+      color: color-mix(in srgb, var(--text) 75%, var(--page-bg));
+    }
+
+    .carousel-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--s-4);
+      margin-top: var(--s-4);
+    }
+    .arrow-btn {
+      display: grid; place-items: center;
+      width: 44px; height: 44px;
+      border: 1px solid color-mix(in srgb, var(--heading) 45%, transparent);
+      border-radius: var(--pill);
+      background: transparent;
+      color: var(--heading);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .arrow-btn svg { width: 16px; height: 16px; }
+    .arrow-btn:hover { border-color: var(--heading); color: var(--text); background: var(--surface); }
+    .arrow-btn:focus-visible { outline-color: var(--accent-coral); }
+
+    .carousel-status {
+      display: flex; flex-direction: column; align-items: center;
+      min-width: 0;
+    }
+    .active-name {
+      font-family: var(--font-serif);
+      font-size: var(--fs-active-name);
+      color: var(--heading);
+      line-height: 1.2;
+    }
+    .active-desc {
+      margin-top: var(--s-1);
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .gallery-link {
+      display: inline-block;
+      margin-top: var(--s-4);
+      padding: 12px var(--s-6);
+      border: 1px solid color-mix(in srgb, var(--heading) 45%, transparent);
+      border-radius: var(--pill);
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .gallery-link:hover { transform: translateY(-1px); border-color: var(--heading); background: var(--surface); }
+    .gallery-link:focus-visible { outline-color: var(--accent-coral); }
+
+    /* ================================================================
+       6. SHARED FOOTER — dark strip, reused on every page
+       ================================================================ */
+    .site-footer {
+      border-top: 1px solid color-mix(in srgb, var(--heading) 25%, transparent);
+      background: var(--page-bg);
+      padding-block: var(--s-5);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4);
+    }
+    .footer-avatar {
+      width: 44px; height: 44px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      border: 1px solid var(--heading);
+      border-radius: 50%;
+      background: var(--card-lavender);
+      color: var(--page-bg);
+      font-family: var(--font-serif);
+    }
+    /* REPLACE PLACEHOLDER: swap avatar letter for <img src="assets/avatar.jpg" alt="Caffen avatar"> */
+    .footer-copy {
+      font-size: 14px;
+      color: color-mix(in srgb, var(--text) 80%, transparent);
+      max-width: 42ch;
+    }
+    .footer-copy strong { color: var(--heading); font-weight: 700; }
+    .social-list {
+      display: flex; flex-wrap: wrap; gap: var(--s-2);
+      list-style: none; margin: 0; padding: 0;
+      margin-left: auto;
+    }
+    .social-link {
+      display: grid; place-items: center;
+      width: 40px; height: 40px;
+      border: 1px solid color-mix(in srgb, var(--heading) 45%, transparent);
+      border-radius: 50%;
+      color: var(--heading);
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .social-link svg { width: 18px; height: 18px; }
+    .social-link:hover { border-color: var(--heading); color: var(--text); background: var(--surface); }
+    .social-link:focus-visible { outline: 3px solid var(--accent-coral); outline-offset: 3px; }
+
+    /* ================================================================
+       7. RESPONSIVE
+       ================================================================ */
+    @media (min-width: 760px) {
+      .menu-toggle { display: none; }
+      .menu-panel { display: none; }
+      .header-nav .nav-list { display: flex; }
+    }
+    @media (max-width: 560px) {
+      .hero-main { gap: var(--s-4); }
+      .wm-part { font-size: clamp(28px, 10vw, 44px); }
+      .art-placeholder { width: 90px; height: 90px; font-size: 10px; }
+      .carousel-stage { height: 300px; }
+      .cat-card {
+        --card-w: 92px;
+        --card-h: 132px;
+        bottom: 20px;
+      }
+      .cat-card[data-step="-2"] { --x: -100px; --y: 20px; --r: -10deg; --s: .82; }
+      .cat-card[data-step="-1"] { --x: -46px; --y: 8px; --r: -5deg; --s: .9; }
+      .cat-card[data-step="0"]  { --y: -18px; }
+      .cat-card[data-step="1"]  { --x: 46px; --y: 8px; --r: 5deg; --s: .9; }
+      .cat-card[data-step="2"]  { --x: 100px; --y: 20px; --r: 10deg; --s: .82; }
+      .cat-card[data-step="0"] .cat-card__name { font-size: 16px; }
+      .cat-card:not([data-step="0"]) .cat-card__name { font-size: 12px; }
+      .carousel-controls { gap: var(--s-2); }
+      .arrow-btn { width: 38px; height: 38px; }
+      .gallery-link { margin-top: var(--s-3); padding: 10px var(--s-5); font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      .cat-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== SHARED HEADER ===================== -->
+  <header class="site-header" data-menu="closed">
+    <div class="container header-inner">
+      <a class="wordmark-home" href="index.html">
+        <span class="monogram" aria-hidden="true">C</span>
+        <span class="label">CafFolio</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Main">
+        <ul class="nav-list">
+          <!-- REPLACE LINKS: point these at the real pages -->
+          <li><a class="nav-link" href="about.html">About me</a></li>
+          <li><a class="nav-link nav-link--cta" href="mailto:hello@example.com?subject=Commission%20enquiry">Commission me</a></li>
+          <li><a class="nav-link nav-link--cafdex" href="cafdex.html">CafDex</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="menu-panel" id="mobile-menu">
+      <nav aria-label="Mobile">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="about.html">About me</a></li>
+          <li><a class="nav-link nav-link--cta" href="mailto:hello@example.com?subject=Commission%20enquiry">Commission me</a></li>
+          <li><a class="nav-link nav-link--cafdex" href="cafdex.html">CafDex</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-wordmark">
+      <p class="eyebrow">Illustrator, concept artist, character designer</p>
+
+      <div class="hero-main">
+        <span class="wm-part" id="hero-wordmark" aria-label="Caf Folio">Caf</span>
+
+        <!-- REPLACE PLACEHOLDER ART: substitute this dashed box with your transparent character image -->
+        <div class="art-placeholder" role="img" aria-label="Character artwork placeholder">□</div>
+
+        <span class="wm-part" aria-hidden="true">Folio</span>
+      </div>
+
+      <p class="tagline">Many styles. <span>One cinematic eye.</span></p>
+
+      <!-- ===================== CATEGORY CAROUSEL ===================== -->
+      <div class="carousel-section" id="categories" aria-describedby="carousel-hint">
+        <div class="carousel">
+          <div class="carousel-stage" role="group" aria-label="Portfolio categories">
+
+            <!-- Cards ordered left-to-right: Storyboard, Character design, Concept art, Game art, Illustration -->
+            <button class="cat-card" type="button" style="--card-bg: var(--card-blue);" data-index="0"
+                    aria-label="01 Storyboard — Sequences and shot planning">
+              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span>
+              <span class="cat-card__number">01</span>
+              <span class="cat-card__name">Storyboard</span>
+            </button>
+
+            <button class="cat-card" type="button" style="--card-bg: var(--card-lavender);" data-index="1"
+                    aria-label="02 Character design — Original and client characters">
+              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="M4 22c1-6 5-10 11-10s10 4 11 10" stroke-linecap="round"/></svg></span>
+              <span class="cat-card__number">02</span>
+              <span class="cat-card__name">Character design</span>
+            </button>
+
+            <button class="cat-card" type="button" style="--card-bg: var(--card-blush);" data-index="2"
+                    aria-label="03 Concept art — Worlds, props, and mood">
+              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 18l6-10 4 6 3-4 6 8z"/><circle cx="17" cy="6" r="2"/></svg></span>
+              <span class="cat-card__number">03</span>
+              <span class="cat-card__name">Concept art</span>
+            </button>
+
+            <button class="cat-card" type="button" style="--card-bg: var(--card-green);" data-index="3"
+                    aria-label="04 Game art — Sprites, assets, and key art">
+              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 8h6a6 6 0 016 6v1a4 4 0 01-7 3l-1-1h-4l-1 1a4 4 0 01-7-3v-1a6 6 0 016-6z"/><path d="M8 12v4M6 14h4M17 12h.01M20 15h.01"/></svg></span>
+              <span class="cat-card__number">04</span>
+              <span class="cat-card__name">Game art</span>
+            </button>
+
+            <button class="cat-card" type="button" style="--card-bg: var(--card-peach);" data-index="4"
+                    aria-label="05 Illustration — Covers, posters, and campaign art">
+              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 4h12l4 4v16H6z"/><path d="M17 4v5h5M9 14l3-3 5 6M9 19h7"/></svg></span>
+              <span class="cat-card__number">05</span>
+              <span class="cat-card__name">Illustration</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="arrow-btn" type="button" id="prev-card" aria-label="Previous category">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+
+          <div class="carousel-status">
+            <strong class="active-name" id="active-name">Concept art</strong>
+            <span class="active-desc" id="active-desc">Worlds, props, and mood</span>
+          </div>
+
+          <!-- REPLACE GALLERY LINK: point at the matching category page -->
+          <a class="gallery-link" id="gallery-link" href="gallery-concept-art.html" aria-label="Open gallery — Concept art">Open gallery ↗</a>
+
+          <button class="arrow-btn" type="button" id="next-card" aria-label="Next category">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="visually-hidden" id="carousel-hint">Use the left and right arrow keys, swipe, or choose a card to change category.</p>
+      <p class="visually-hidden" id="carousel-announcer" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- ===================== SHARED FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-avatar" aria-hidden="true">C</span>
+      <div class="footer-copy">
+        <p><strong>About me</strong><br>Caffen. Cinematic art in the style your story needs.</p>
+      </div>
+
+      <!-- REPLACE SOCIAL LINKS with real profile URLs -->
+      <ul class="social-list" aria-label="Social links">
+        <li><a class="social-link" href="https://instagram.com/" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a class="social-link" href="https://tiktok.com/" aria-label="TikTok (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11a4 4 0 11-4-4"/><path d="M14 3c1 3 3 4 6 4"/></svg></a></li>
+        <li><a class="social-link" href="https://twitter.com/" aria-label="Twitter (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 5.9c-.7.3-1.5.5-2.3.6a4 4 0 001.8-2.2c-.8.5-1.7.8-2.6 1a4 4 0 00-6.9 3.6A11.3 11.3 0 013.2 4.8a4 4 0 001.2 5.3c-.6 0-1.3-.2-1.8-.5v.1a4 4 0 003.2 3.9c-.6.2-1.2.2-1.8.1a4 4 0 003.7 2.8A8 8 0 012 18.2a11.3 11.3 0 006.1 1.8c7.3 0 11.4-6.1 11.4-11.4v-.5A8 8 0 0022 5.9z"/></svg></a></li>
+        <li><a class="social-link" href="https://artstree.example.com/" aria-label="Artstree (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z"/><path d="M12 7l5 5-5 5-5-5z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- Shared mobile menu ---------- */
+      var header = document.querySelector(".site-header");
+      var menuToggle = document.querySelector(".menu-toggle");
+      var menuPanel = document.getElementById("mobile-menu");
+
+      function setMenu(open) {
+        header.dataset.menu = open ? "open" : "closed";
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        menuPanel.setAttribute("aria-hidden", String(!open));
+        menuToggle.querySelectorAll("path").forEach(function (path, i) {
+          path.setAttribute("d", open
+            ? (i === 0 ? "M5 5l14 14" : "M19 5L5 19")
+            : (i === 0 ? "M4 7h16" : i === 1 ? "M4 12h16" : "M4 17h16"));
+        });
+      }
+      setMenu(false);
+      menuToggle.addEventListener("click", function () {
+        setMenu(header.dataset.menu !== "open");
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && header.dataset.menu === "open") {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+      menuPanel.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 760 && header.dataset.menu === "open") setMenu(false);
+      });
+
+      /* ---------- Category carousel ---------- */
+      var categories = [
+        { name: "Storyboard",      desc: "Sequences and shot planning",        href: "gallery-storyboard.html" },
+        { name: "Character design", desc: "Original and client characters",    href: "gallery-character-design.html" },
+        { name: "Concept art",      desc: "Worlds, props, and mood",            href: "gallery-concept-art.html" },
+        { name: "Game art",         desc: "Sprites, assets, and key art",       href: "gallery-game-art.html" },
+        { name: "Illustration",     desc: "Covers, posters, and campaign art",  href: "gallery-illustration.html" }
+      ];
+
+      var stage = document.querySelector(".carousel-stage");
+      var cards = Array.prototype.slice.call(stage.querySelectorAll(".cat-card"));
+      var activeName = document.getElementById("active-name");
+      var activeDesc = document.getElementById("active-desc");
+      var galleryLink = document.getElementById("gallery-link");
+      var announcer = document.getElementById("carousel-announcer");
+      var active = 2; /* centre card starts on Concept art */
+
+      function wrap(index) {
+        return (index % cards.length + cards.length) % cards.length;
+      }
+
+      function render(announce) {
+        cards.forEach(function (card, index) {
+          var step = wrap(index - active + 2) - 2; /* -2 .. +2 */
+          card.dataset.step = String(step);
+          card.tabIndex = step === 0 ? 0 : -1;     /* roving tab stop */
+          if (step === 0) {
+            card.setAttribute("aria-current", "true");
+          } else {
+            card.removeAttribute("aria-current");
+          }
+        });
+
+        var category = categories[active];
+        activeName.textContent = category.name;
+        activeDesc.textContent = category.desc;
+        galleryLink.setAttribute("href", category.href);
+        galleryLink.setAttribute("aria-label", "Open gallery — " + category.name);
+        if (announce) announcer.textContent = category.name + " — " + category.desc;
+      }
+
+      function select(index, announce, focusCard) {
+        active = wrap(index);
+        render(announce);
+        if (focusCard) cards[active].focus();
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          select(Number(card.dataset.index), true);
+        });
+        card.addEventListener("focus", function () {
+          select(Number(card.dataset.index), true);
+        });
+      });
+
+      document.getElementById("prev-card").addEventListener("click", function () {
+        select(active - 1, true);
+      });
+      document.getElementById("next-card").addEventListener("click", function () {
+        select(active + 1, true);
+      });
+
+      /* Arrow keys anywhere in the carousel region */
+      document.getElementById("categories").addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        select(active + (event.key === "ArrowRight" ? 1 : -1), true, true);
+      });
+
+      /* Touch / pen swipe */
+      var touchStartX = null;
+      var touchStartY = null;
+      stage.addEventListener("touchstart", function (event) {
+        if (event.touches.length !== 1) return;
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      }, { passive: true });
+
+      stage.addEventListener("touchend", function (event) {
+        if (touchStartX === null || !event.changedTouches.length) return;
+        var dx = event.changedTouches[0].clientX - touchStartX;
+        var dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          select(active + (dx < 0 ? 1 : -1), true);
+        }
+        touchStartX = null;
+        touchStartY = null;
+      }, { passive: true });
+
+      render(false);
+    })();
+  </script>
+</body>
+</html>
