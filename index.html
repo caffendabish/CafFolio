@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===================== SHARED HEADER ===================== -->
@@ -142,8 +142,8 @@
             <span class="active-desc" id="active-desc">Worlds, props, and mood</span>
           </div>
 
-          <!-- REPLACE GALLERY LINK: point at the matching category page -->
-          <a class="gallery-link" id="gallery-link" href="gallery-concept-art.html" aria-label="Open gallery — Concept art">Open gallery ↗</a>
+          <!-- REPLACE GALLERY LINK: the gallery template reads ?c=<slug> -->
+          <a class="gallery-link" id="gallery-link" href="gallery.html?c=concept-art" data-expand aria-label="Open gallery — Concept art">Open gallery ↗</a>
 
           <p class="scroll-hint" aria-hidden="true">Swipe or use arrow keys to browse categories</p>
         </div>
@@ -151,6 +151,7 @@
 
       <p class="visually-hidden" id="carousel-hint">Use the left and right arrow keys, swipe, or choose a card to change category.</p>
       <p class="visually-hidden" id="carousel-announcer" role="status" aria-live="polite"></p>
+      <p class="visually-hidden" id="page-announcer" role="status" aria-live="polite"></p>
     </section>
   </main>
 
@@ -171,6 +172,7 @@
     </div>
   </footer>
 
+  <script src="transitions.js"></script>
   <script>
     (function () {
       "use strict";
@@ -216,11 +218,11 @@
 
       /* ---------- Category carousel (endless / wrap-around) ---------- */
       var categories = [
-        { name: "Storyboard",      desc: "Sequences and shot planning",        href: "gallery-storyboard.html" },
-        { name: "Character design", desc: "Original and client characters",    href: "gallery-character-design.html" },
-        { name: "Concept art",      desc: "Worlds, props, and mood",            href: "gallery-concept-art.html" },
-        { name: "Game art",         desc: "Sprites, assets, and key art",       href: "gallery-game-art.html" },
-        { name: "Illustration",     desc: "Covers, posters, and campaign art",  href: "gallery-illustration.html" }
+        { name: "Storyboard",      desc: "Sequences and shot planning",        href: "gallery.html?c=storyboard" },
+        { name: "Character design", desc: "Original and client characters",    href: "gallery.html?c=character-design" },
+        { name: "Concept art",      desc: "Worlds, props, and mood",            href: "gallery.html?c=concept-art" },
+        { name: "Game art",         desc: "Sprites, assets, and key art",       href: "gallery.html?c=game-art" },
+        { name: "Illustration",     desc: "Covers, posters, and campaign art",  href: "gallery.html?c=illustration" }
       ];
 
       var stage = document.querySelector(".carousel-stage");
@@ -265,7 +267,17 @@
 
       cards.forEach(function (card) {
         card.addEventListener("click", function () {
-          select(Number(card.dataset.index), true);
+          var index = Number(card.dataset.index);
+          /* The active card doubles as the "open this gallery" action */
+          if (index === active) {
+            var label = card.querySelector(".cat-card__name");
+            if (window.CafTransitions && window.CafTransitions.run({
+              link: galleryLink, card: card, others: cards, name: label ? label.textContent : ""
+            })) return;
+            window.location.href = categories[active].href;
+            return;
+          }
+          select(index, true);
         });
         card.addEventListener("focus", function () {
           select(Number(card.dataset.index), true);
