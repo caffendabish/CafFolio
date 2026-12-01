@@ -75,7 +75,10 @@ body {
   margin: 0;
   min-height: 100vh;
   display: flex; flex-direction: column;
-  background: var(--page-bg);
+  /* Beige dot paper on the cream page; dots use the existing surface beige */
+  background-color: var(--page-bg);
+  background-image: radial-gradient(circle, var(--surface) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
@@ -340,12 +343,14 @@ button { font: inherit; background: none; border: none; color: inherit; padding:
   display: flex; flex-direction: column;
 }
 /* Pastel side cards (index-based so the active card can turn dark regardless of index).
-   --card-fill also gives the cover-art name strip the correct solid colour. */
+   --card-fill also gives the cover-art name strip the correct solid colour.
+   Slightly uneven corners make them feel like cut-out paper scraps. */
 .cat-card[data-index="0"],
 .cat-card[data-index="2"],
-.cat-card[data-index="4"] { --card-fill: var(--card-a); background: var(--card-fill); color: var(--text); }
+.cat-card[data-index="4"] { --card-fill: var(--card-a); background: var(--card-fill); color: var(--text); border-radius: 14px 10px 12px 10px; }
 .cat-card[data-index="1"],
-.cat-card[data-index="3"] { --card-fill: var(--card-b); background: var(--card-fill); color: var(--text); }
+.cat-card[data-index="3"] { --card-fill: var(--card-b); background: var(--card-fill); color: var(--text); border-radius: 10px 14px 10px 12px; }
+.cat-card:not([data-step="0"]) { border: 1px solid color-mix(in srgb, var(--dark) 18%, transparent); }
 
 .cat-card[data-step="-2"] { --pos: -2; --card-scale: .8;  opacity: .9; z-index: 1; --align: flex-start; --name-align: left; }
 .cat-card[data-step="-1"] { --pos: -1; --card-scale: .9;  opacity: .96; z-index: 2; --align: flex-start; --name-align: left; }
@@ -362,12 +367,36 @@ button { font: inherit; background: none; border: none; color: inherit; padding:
 }
 .cat-card[data-step="0"]:focus-visible { outline-color: var(--cream); }
 
+/* Scrapbook details: a strip of washi tape over the top edge and a stitched
+   inner frame. Both are decorative, non-interactive and match the card colour. */
+.cat-card::before {
+  content: "";
+  position: absolute;
+  top: -9px; left: 18px;
+  width: 62px; height: 15px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--lavender) 78%, var(--cream));
+  opacity: .85;
+  transform: rotate(-6deg);
+  z-index: 2;
+  pointer-events: none;
+}
+.cat-card[data-step="0"]::before { background: var(--lavender); opacity: .95; }
+.cat-card::after {
+  content: "";
+  position: absolute; inset: 8px;
+  border: 1px dashed color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: calc(var(--radius) - 4px);
+  z-index: 1;
+  pointer-events: none;
+}
+
 /* Optional cover-art slot. Empty by default, so cards look exactly as before. */
 .cat-card__cover {
   position: absolute; inset: 0;
   z-index: 0;
   overflow: hidden;
-  border-radius: calc(var(--radius) - 1px);
+  border-radius: inherit;
   pointer-events: none;
 }
 .cat-card__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -539,6 +568,8 @@ button { font: inherit; background: none; border: none; color: inherit; padding:
   .carousel { overflow-x: clip; }
   .carousel-stage { height: 200px; }
   .cat-card { width: 112px; height: 168px; --fan-x: 78px; top: 8px; transition: none !important; }
+  .cat-card::before { top: -7px; left: 12px; width: 44px; height: 11px; }
+  .cat-card::after { inset: 6px; }
   .cat-card[data-step="-2"], .cat-card[data-step="2"] { --card-scale: .8; }
   .cat-card[data-step="-1"], .cat-card[data-step="1"] { --card-scale: .9; }
   .cat-card[data-step="0"] { --card-scale: 1.06; }
