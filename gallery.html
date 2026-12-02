@@ -14,9 +14,11 @@
   <!-- Same fonts as the homepage -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,600,100,1&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <link rel="expect" href="#gallery-band" blocking="render">
+  <script type="speculationrules">{"prerender":[{"source":"document","where":{"selector_matches":"a[data-expand]"},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="gallery">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,17 +64,15 @@
     <!-- ===================== TITLE BAND ===================== -->
     <section class="gallery-band" id="gallery-band" aria-labelledby="gallery-title">
       <div class="container gallery-band-inner">
+        <!-- REPLACE: same-slug sona bust; decorative, hidden on narrow screens -->
+        <img class="band-sona" id="band-sona" alt="" aria-hidden="true" width="1000" height="1300" decoding="async" onerror="this.hidden=true">
         <a class="gallery-back" href="index.html#categories" data-back>← Back to works</a>
         <h1 class="gallery-title" id="gallery-title">Illustration</h1>
-        <p class="gallery-desc" id="gallery-desc">Covers, posters, and campaign art</p>
-        <p class="gallery-count" id="gallery-count">6 pieces</p>
+        <p class="visually-hidden" id="gallery-count">6 pieces</p>
       </div>
     </section>
 
     <div class="container gallery-content">
-      <!-- Filter chips (buttons with aria-pressed) -->
-      <div class="gallery-chipset" id="gallery-chips" role="group" aria-label="Filter pieces"></div>
-
       <!-- Grid of pieces -->
       <ul class="gallery-grid" id="gallery-grid" aria-label="Gallery pieces"></ul>
 
@@ -89,7 +89,7 @@
     <div class="container footer-inner">
       <!-- REPLACE PLACEHOLDER: swap the avatar letter for <img src="assets/avatar.jpg" alt="Caffen avatar"> -->
       <span class="footer-avatar" aria-hidden="true">C</span>
-      <p class="footer-copy">Caffen. Cinematic art in the style your story needs.</p>
+      <p class="footer-copy">portfolio 2026</p>
 
       <!-- REPLACE SOCIAL LINKS with real profile URLs -->
       <ul class="social-list" aria-label="Social links">
@@ -105,12 +105,12 @@
   <div class="piece-dialog" id="piece-dialog" hidden>
     <div class="piece-dialog__backdrop" data-close></div>
     <div class="piece-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="piece-dialog-title">
-      <span class="cat-card__cover piece-dialog__art" id="piece-dialog-art">
+      <span class="piece-cover piece-dialog__art" id="piece-dialog-art">
         <!-- REPLACE COVER ART: uncomment and point at assets/gallery/<category>/<piece>.jpg -->
         <!-- <img src="" alt=""> -->
       </span>
       <div class="piece-dialog__body">
-        <p class="piece-dialog__eyebrow"><span id="piece-dialog-type"></span> · <span id="piece-dialog-year"></span></p>
+        <p class="piece-dialog__eyebrow"></p>
         <h2 class="piece-dialog__title" id="piece-dialog-title">Piece 01</h2>
         <p class="piece-dialog__role" id="piece-dialog-role"></p>
         <p class="piece-dialog__desc" id="piece-dialog-desc"></p>

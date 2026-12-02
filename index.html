@@ -11,12 +11,13 @@
   <meta property="og:image" content="assets/favicon.svg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  <!-- Fonts: Fraunces (serif) + DM Sans (sans), loaded with font-display: swap -->
+  <!-- Fonts: Fraunces (SOFT + WONK axes) for display, Nunito for UI; font-display: swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,600,100,1&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <script type="speculationrules">{"prerender":[{"source":"document","where":{"selector_matches":"a[data-expand]"},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,101 +61,47 @@
   </header>
 
   <main id="main">
-    <!-- ===================== HERO ===================== -->
+    <!-- ===================== CHARACTER SELECT HERO ===================== -->
     <section class="hero" aria-labelledby="hero-wordmark">
-      <p class="eyebrow">Illustrator, concept artist, character designer</p>
-
-      <div class="hero-main">
+      <div class="hero-main" id="stage">
         <span class="wm-part" id="hero-wordmark" aria-label="Caf Folio">Caf</span>
 
-        <!-- REPLACE PLACEHOLDER ART: drop your transparent character PNG into this box.
-             The dashed frame is only a guide. Once the PNG is in place, add the
-             art-placeholder--filled class to remove the guide and hide the label. -->
-        <div class="art-placeholder" role="img" aria-label="Character artwork placeholder — drop your transparent PNG here">
-          <!-- REPLACE CHARACTER ART: uncomment this image and add class="art-placeholder art-placeholder--filled" to the div above -->
-          <!-- <img class="hero-art" src="assets/character.png" alt="Caffen's character illustration: [describe the character]"> -->
-          <span class="art-placeholder__label">Character art<br>transparent PNG</span>
+        <div class="sona-stack" id="sona-stack">
+          <!-- REPLACE: drop five transparent PNGs (about 1000x1300, same head position) into assets/sona/ -->
+          <svg class="sona-fallback" viewBox="0 0 200 260" aria-hidden="true">
+            <circle cx="100" cy="78" r="44" fill="none" stroke="currentColor" stroke-width="4"/>
+            <path d="M28 250c6-58 34-88 72-88s66 30 72 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <!-- REPLACE SONA ART: assets/sona/<slug>.png — add onerror="this.hidden=true" so a missing file never shows a broken icon -->
+          <img class="sona" data-slug="storyboard" data-src="assets/Sona/Storyboard.png" alt="Caffen's character in storyboard style" width="1000" height="1416" decoding="async" loading="lazy" onerror="this.hidden=true">
+          <img class="sona" data-slug="character-design" data-src="assets/Sona/Character.png" alt="Caffen's character in character design style" width="1000" height="1416" decoding="async" loading="lazy" onerror="this.hidden=true">
+          <img class="sona" data-slug="concept-art" data-src="assets/Sona/Concept.png" alt="Caffen's character in concept art style" width="1000" height="1416" decoding="async" loading="lazy" onerror="this.hidden=true">
+          <img class="sona" data-slug="game-art" data-src="assets/Sona/Game.png" alt="Caffen's character in game art style" width="1000" height="1416" decoding="async" loading="lazy" onerror="this.hidden=true">
+          <img class="sona" data-slug="illustration" data-src="assets/Sona/Illustration.png" alt="Caffen's character in illustration style" width="1000" height="1416" decoding="async" loading="lazy" onerror="this.hidden=true">
         </div>
 
         <span class="wm-part" aria-hidden="true">Folio</span>
+
+        <button class="stage-arrow stage-arrow--prev" type="button" id="stage-prev" aria-label="Previous style">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="stage-arrow stage-arrow--next" type="button" id="stage-next" aria-label="Next style">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
 
-      <p class="tagline">Many styles. <span>One cinematic eye.</span></p>
+      <!-- ===================== STYLE SELECT ===================== -->
+      <div class="select-section" id="categories">
+        <div class="roster" id="roster" role="radiogroup" aria-label="Choose a style"></div>
 
-      <!-- ===================== CATEGORY CAROUSEL ===================== -->
-      <div class="carousel-section" id="categories" aria-describedby="carousel-hint">
-        <div class="carousel">
-          <div class="carousel-stage" role="group" aria-label="Portfolio categories">
-
-            <!-- Side cards stay pastel (#AAD7D9 / #92C7CF); the active card turns dark via CSS.
-                 REPLACE: add a cover image inside a card when artwork is available. -->
-            <button class="cat-card" type="button" data-index="0"
-                    aria-label="01 Storyboard — Sequences and shot planning">
-              <span class="cat-card__cover">
-                <!-- REPLACE COVER ART: <img src="assets/cover-storyboard.jpg" alt=""> -->
-              </span>
-              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span>
-              <span class="cat-card__number">01</span>
-              <span class="cat-card__name">Storyboard</span>
-            </button>
-
-            <button class="cat-card" type="button" data-index="1"
-                    aria-label="02 Character design — Original and client characters">
-              <span class="cat-card__cover">
-                <!-- REPLACE COVER ART: <img src="assets/cover-character-design.jpg" alt=""> -->
-              </span>
-              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M4 22c1-6 5-10 11-10s10 4 11 10" stroke-linecap="round"/></svg></span>
-              <span class="cat-card__number">02</span>
-              <span class="cat-card__name">Character design</span>
-            </button>
-
-            <button class="cat-card" type="button" data-index="2"
-                    aria-label="03 Concept art — Worlds, props, and mood">
-              <span class="cat-card__cover">
-                <!-- REPLACE COVER ART: <img src="assets/cover-concept-art.jpg" alt=""> -->
-              </span>
-              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 18l6-10 4 6 3-4 6 8z"/><circle cx="17" cy="6" r="2"/></svg></span>
-              <span class="cat-card__number">03</span>
-              <span class="cat-card__name">Concept art</span>
-            </button>
-
-            <button class="cat-card" type="button" data-index="3"
-                    aria-label="04 Game art — Sprites, assets, and key art">
-              <span class="cat-card__cover">
-                <!-- REPLACE COVER ART: <img src="assets/cover-game-art.jpg" alt=""> -->
-              </span>
-              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 8h6a6 6 0 016 6v1a4 4 0 01-7 3l-1-1h-4l-1 1a4 4 0 01-7-3v-1a6 6 0 016-6z"/><path d="M8 12v4M6 14h4M17 12h.01M20 15h.01"/></svg></span>
-              <span class="cat-card__number">04</span>
-              <span class="cat-card__name">Game art</span>
-            </button>
-
-            <button class="cat-card" type="button" data-index="4"
-                    aria-label="05 Illustration — Covers, posters, and campaign art">
-              <span class="cat-card__cover">
-                <!-- REPLACE COVER ART: <img src="assets/cover-illustration.jpg" alt=""> -->
-              </span>
-              <span class="cat-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12l4 4v16H6z"/><path d="M17 4v5h5M9 14l3-3 5 6M9 19h7"/></svg></span>
-              <span class="cat-card__number">05</span>
-              <span class="cat-card__name">Illustration</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="carousel-controls">
-          <div class="carousel-status">
-            <strong class="active-name" id="active-name">Concept art</strong>
-            <span class="active-desc" id="active-desc">Worlds, props, and mood</span>
-          </div>
-
+        <div class="select-panel">
+          <h2 class="style-name" id="style-name">Concept art</h2>
           <!-- REPLACE GALLERY LINK: the gallery template reads ?c=<slug> -->
           <a class="gallery-link" id="gallery-link" href="gallery.html?c=concept-art" data-expand aria-label="Open gallery — Concept art">Open gallery ↗</a>
-
-          <p class="scroll-hint" aria-hidden="true">Swipe or use arrow keys to browse categories</p>
         </div>
       </div>
 
-      <p class="visually-hidden" id="carousel-hint">Use the left and right arrow keys, swipe, or choose a card to change category.</p>
-      <p class="visually-hidden" id="carousel-announcer" role="status" aria-live="polite"></p>
+      <p class="visually-hidden" id="style-announcer" role="status" aria-live="polite"></p>
       <p class="visually-hidden" id="page-announcer" role="status" aria-live="polite"></p>
     </section>
   </main>
@@ -164,7 +111,7 @@
     <div class="container footer-inner">
       <!-- REPLACE PLACEHOLDER: swap the avatar letter for <img src="assets/avatar.jpg" alt="Caffen avatar"> -->
       <span class="footer-avatar" aria-hidden="true">C</span>
-      <p class="footer-copy">Caffen. Cinematic art in the style your story needs.</p>
+      <p class="footer-copy">portfolio 2026</p>
 
       <!-- REPLACE SOCIAL LINKS with real profile URLs -->
       <ul class="social-list" aria-label="Social links">
@@ -220,102 +167,158 @@
         if (window.innerWidth >= 760 && header.dataset.menu === "open") setMenu(false);
       });
 
-      /* ---------- Category carousel (endless / wrap-around) ---------- */
-      var categories = [
-        { name: "Storyboard",      desc: "Sequences and shot planning",        href: "gallery.html?c=storyboard" },
-        { name: "Character design", desc: "Original and client characters",    href: "gallery.html?c=character-design" },
-        { name: "Concept art",      desc: "Worlds, props, and mood",            href: "gallery.html?c=concept-art" },
-        { name: "Game art",         desc: "Sprites, assets, and key art",       href: "gallery.html?c=game-art" },
-        { name: "Illustration",     desc: "Covers, posters, and campaign art",  href: "gallery.html?c=illustration" }
+      /* ---------- Character select (one sona, five art styles) ---------- */
+      var STYLES = [
+        { slug: "storyboard",       file: "Storyboard.png",   name: "Storyboard",       short: "Storyboard",   tint: "#E4EEF5", href: "gallery.html?c=storyboard" },
+        { slug: "character-design", file: "Character.png",    name: "Character design", short: "Character",    tint: "#DDD9E8", href: "gallery.html?c=character-design" },
+        { slug: "concept-art",      file: "Concept.png",      name: "Concept art",      short: "Concept",      tint: "#C3C1CC", href: "gallery.html?c=concept-art" },
+        { slug: "game-art",         file: "Game.png",         name: "Game art",         short: "Game",         tint: "#F0CFC8", href: "gallery.html?c=game-art" },
+        { slug: "illustration",     file: "Illustration.png", name: "Illustration",     short: "Illustration", tint: "#EFD9CC", href: "gallery.html?c=illustration" }
       ];
 
-      var stage = document.querySelector(".carousel-stage");
-      var cards = Array.prototype.slice.call(stage.querySelectorAll(".cat-card"));
-      var n = cards.length;
-      var activeName = document.getElementById("active-name");
-      var activeDesc = document.getElementById("active-desc");
-      var galleryLink = document.getElementById("gallery-link");
-      var announcer = document.getElementById("carousel-announcer");
-      var active = 2; /* centre card starts on Concept art */
+      /* The five sona PNGs live in assets/Sona/ — one per category. */
+      var AVAILABLE_SONA = ["storyboard", "character-design", "concept-art", "game-art", "illustration"];
 
-      function pos(i) {
-        var f = (i - active + n) % n;
-        return f === 0 ? 0 : f === 1 ? 1 : f === 2 ? 2 : f === 3 ? -2 : -1;
+      var stage = document.getElementById("stage");
+      var stack = document.getElementById("sona-stack");
+      var sonas = Array.prototype.slice.call(stack.querySelectorAll(".sona"));
+      sonas.forEach(function (img, i) {
+        img.addEventListener("load", function () {
+          if (i === active) stack.classList.add("has-art");
+        });
+        if (AVAILABLE_SONA.indexOf(img.dataset.slug) > -1) img.src = img.dataset.src;
+      });
+      var roster = document.getElementById("roster");
+      var galleryLink = document.getElementById("gallery-link");
+      var announcer = document.getElementById("style-announcer");
+      var n = STYLES.length, active = 2; /* Concept art */
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Build the five round portraits */
+      STYLES.forEach(function (style, i) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "roster-item";
+        button.setAttribute("role", "radio");
+        button.setAttribute("aria-label", style.name + " style");
+        button.dataset.index = String(i);
+        var portrait = document.createElement("span");
+        portrait.className = "roster-portrait";
+        var img = document.createElement("img");
+        img.alt = ""; img.width = 120; img.height = 120;
+        img.loading = "lazy"; img.decoding = "async";
+        if (AVAILABLE_SONA.indexOf(style.slug) > -1) {
+          /* No separate thumbnails yet — crop the full sona image to the circle */
+          img.src = "assets/Sona/" + style.file;
+          img.addEventListener("error", function () { img.hidden = true; });
+        } else {
+          portrait.classList.add("is-fallback");
+          img.hidden = true;
+        }
+        portrait.appendChild(img);
+        var label = document.createElement("span");
+        label.className = "roster-label";
+        label.textContent = style.short;
+        button.appendChild(portrait);
+        button.appendChild(label);
+        roster.appendChild(button);
+      });
+      var items = Array.prototype.slice.call(roster.querySelectorAll(".roster-item"));
+
+      function decode(index) {
+        var img = sonas[index];
+        if (img && img.decode && !img.hidden) img.decode().catch(function () {});
+      }
+      function idleDecode() {
+        var run = window.requestIdleCallback || function (fn) { setTimeout(fn, 1); };
+        run(function () { sonas.forEach(function (_, i) { if (i !== active) decode(i); }); });
+      }
+      function swap(previous, next, direction) {
+        var out = sonas[previous], incoming = sonas[next];
+        sonas.forEach(function (img, i) {
+          img.classList.remove("is-leaving-left", "is-leaving-right", "is-entering-left", "is-entering-right");
+          img.classList.toggle("is-selected", i === next || (i === previous && reduced && next === previous));
+        });
+        if (reduced || previous === next) return;
+        out.classList.remove("is-selected");
+        out.classList.add(direction > 0 ? "is-leaving-left" : "is-leaving-right");
+        incoming.classList.add(direction > 0 ? "is-entering-right" : "is-entering-left", "is-selected");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { incoming.classList.remove("is-entering-left", "is-entering-right"); });
+        });
+        setTimeout(function () { out.classList.remove("is-leaving-left", "is-leaving-right"); }, 320);
       }
 
       function render(announce) {
-        cards.forEach(function (card, index) {
-          var o = pos(index);
-          card.dataset.step = String(o);
-          card.tabIndex = o === 0 ? 0 : -1;
-          if (o === 0) {
-            card.setAttribute("aria-current", "true");
-          } else {
-            card.removeAttribute("aria-current");
-          }
+        var style = STYLES[active];
+        sonas.forEach(function (img, i) { img.classList.toggle("is-selected", i === active); });
+        stage.style.setProperty("--stage-tint", style.tint);
+        document.getElementById("style-name").textContent = style.name;
+        galleryLink.setAttribute("href", style.href);
+        galleryLink.setAttribute("aria-label", "Open gallery — " + style.name);
+        items.forEach(function (item, i) {
+          item.setAttribute("aria-checked", i === active ? "true" : "false");
+          item.tabIndex = i === active ? 0 : -1;
         });
-
-        var category = categories[active];
-        activeName.textContent = category.name;
-        activeDesc.textContent = category.desc;
-        galleryLink.setAttribute("href", category.href);
-        galleryLink.setAttribute("aria-label", "Open gallery — " + category.name);
-        if (announce) announcer.textContent = category.name + " — " + category.desc;
+        stack.classList.toggle("has-art", !!sonas[active].naturalWidth);
+        decode(active);
+        if (announce) announcer.textContent = style.name;
       }
 
-      function select(index, announce, focusCard) {
-        active = ((index % n) + n) % n;
+      function select(index, announce, focusItem) {
+        var next = ((index % n) + n) % n;
+        var previous = active;
+        var direction = ((next - previous + n) % n) <= n / 2 ? 1 : -1;
+        swap(previous, next, direction);
+        active = next;
         render(announce);
-        if (focusCard) cards[active].focus();
+        if (focusItem) items[active].focus();
+        idleDecode();
       }
+      window.CafCarousel = { select: select }; /* used by the arrival transition */
 
-      cards.forEach(function (card) {
-        card.addEventListener("click", function () {
-          var index = Number(card.dataset.index);
-          /* The active card doubles as the "open this gallery" action */
-          if (index === active) {
-            var label = card.querySelector(".cat-card__name");
-            if (window.CafTransitions && window.CafTransitions.run({
-              link: galleryLink, card: card, others: cards, name: label ? label.textContent : ""
-            })) return;
-            window.location.href = categories[active].href;
-            return;
-          }
-          select(index, true);
-        });
-        card.addEventListener("focus", function () {
-          select(Number(card.dataset.index), true);
-        });
+      items.forEach(function (item, i) {
+        item.addEventListener("click", function () { if (i !== active) select(i, true); });
       });
 
-      /* Arrow keys (page scrolls normally — no wheel hijacking) */
-      document.getElementById("categories").addEventListener("keydown", function (event) {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        select(active + (event.key === "ArrowRight" ? 1 : -1), true, true);
+      function keySelect(event) {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          select(active + (event.key === "ArrowRight" ? 1 : -1), true, true);
+        } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          select(event.key === "Home" ? 0 : n - 1, true, true);
+        }
+      }
+      roster.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          galleryLink.click();
+          return;
+        }
+        keySelect(event);
       });
+      stage.addEventListener("keydown", keySelect);
+      document.getElementById("stage-prev").addEventListener("click", function () { select(active - 1, true, true); });
+      document.getElementById("stage-next").addEventListener("click", function () { select(active + 1, true, true); });
 
-      /* Touch / pen swipe */
-      var touchStartX = null;
-      var touchStartY = null;
+      /* Touch / pen swipe on the stage */
+      var touchStartX = null, touchStartY = null;
       stage.addEventListener("touchstart", function (event) {
         if (event.touches.length !== 1) return;
         touchStartX = event.touches[0].clientX;
         touchStartY = event.touches[0].clientY;
       }, { passive: true });
-
       stage.addEventListener("touchend", function (event) {
         if (touchStartX === null || !event.changedTouches.length) return;
         var dx = event.changedTouches[0].clientX - touchStartX;
         var dy = event.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-          select(active + (dx < 0 ? 1 : -1), true);
-        }
-        touchStartX = null;
-        touchStartY = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) select(active + (dx < 0 ? 1 : -1), true);
+        touchStartX = null; touchStartY = null;
       }, { passive: true });
 
       render(false);
+      idleDecode();
     })();
   </script>
 </body>
