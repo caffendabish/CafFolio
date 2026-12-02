@@ -899,3 +899,29 @@ body.caf-home-arriving .cat-card:nth-child(5) { animation-delay: 160ms; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 100ms !important; }
   body.caf-arriving *, body.caf-home-arriving .cat-card { animation: none !important; }
 }
+
+/* ================================================================
+   CONTENT PAGES — About / Commission / CafDex
+   Structure only; text is added via the REPLACE comments in the HTML.
+   ================================================================ */
+.about-band { background: var(--dark); }
+.about-section { margin-bottom: var(--s-7); }
+.about-subhead {
+  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+  color: var(--dark); margin-top: var(--s-4);
+}
+.about-list { list-style: none; margin: 0; padding: 0; color: var(--text); }
+.about-list li { padding-block: var(--s-2); border-bottom: 1px solid var(--border); }
+.about-media { margin-top: var(--s-4); }
+.cafdex-accent a { color: var(--cafdex); text-decoration: underline; }
+
+.piece-dialog__extras { margin-top: var(--s-1); }
+.piece-dialog__extras[hidden] { display: none; }
+.piece-dialog__label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.piece-dialog__tools { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.piece-dialog__tools span {
+  display: inline-block; padding: 4px 10px;
+  border: 1px solid var(--dark); border-radius: var(--pill);
+  font-size: 12px; color: var(--dark);
+}
+.piece-dialog__reflection { font-size: 14px; color: var(--text); }

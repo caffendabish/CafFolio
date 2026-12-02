@@ -6,6 +6,10 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="CafFolio gallery — cinematic artwork by Caffen.">
   <title>Gallery — CafFolio</title>
+  <meta property="og:title" content="Gallery — CafFolio">
+  <meta property="og:description" content="Cinematic artwork by Caffen — storyboard, character design, concept art, game art and illustration.">
+  <meta property="og:image" content="assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Same fonts as the homepage -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +34,7 @@
           <!-- REPLACE LINKS: point these at the real pages -->
           <li><a class="nav-link" href="about.html">About me</a></li>
           <li><a class="nav-link nav-link--cta" href="mailto:hello@example.com?subject=Commission%20enquiry">Commission me</a></li>
-          <li><a class="nav-link nav-link--cafdex" href="cafdex.html">CafDex</a></li>
+          <li><a class="nav-link nav-link--cafdex" href="https://github.com/caffendabish" target="_blank" rel="noopener noreferrer" aria-label="CafDex — coding work on GitHub (opens in a new tab)">CafDex</a></li>
         </ul>
       </nav>
 
@@ -48,7 +52,7 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="about.html">About me</a></li>
           <li><a class="nav-link nav-link--cta" href="mailto:hello@example.com?subject=Commission%20enquiry">Commission me</a></li>
-          <li><a class="nav-link nav-link--cafdex" href="cafdex.html">CafDex</a></li>
+          <li><a class="nav-link nav-link--cafdex" href="https://github.com/caffendabish" target="_blank" rel="noopener noreferrer" aria-label="CafDex — coding work on GitHub (opens in a new tab)">CafDex</a></li>
         </ul>
       </nav>
     </div>
@@ -110,6 +114,13 @@
         <h2 class="piece-dialog__title" id="piece-dialog-title">Piece 01</h2>
         <p class="piece-dialog__role" id="piece-dialog-role"></p>
         <p class="piece-dialog__desc" id="piece-dialog-desc"></p>
+        <!-- REPLACE: tools and reflection are shown here when added to the piece data -->
+        <div class="piece-dialog__extras" id="piece-dialog-extras" hidden>
+          <p class="piece-dialog__label">Tools</p>
+          <p class="piece-dialog__tools" id="piece-dialog-tools"></p>
+          <p class="piece-dialog__label">How it fits my brand</p>
+          <p class="piece-dialog__reflection" id="piece-dialog-reflection"></p>
+        </div>
         <a class="nav-link nav-link--cta piece-dialog__cta" href="mailto:hello@example.com?subject=Commission%20enquiry">Commission something similar</a>
       </div>
       <button class="piece-dialog__close" type="button" id="piece-dialog-close" aria-label="Close piece">×</button>

@@ -78,6 +78,15 @@
     }
   };
 
+  /* REPLACE: give each real project a tools array and a short reflection on
+     Mysona / Cinematic / Adaptive. Empty by default — nothing is invented. */
+  Object.keys(CATEGORIES).forEach(function (key) {
+    CATEGORIES[key].pieces.forEach(function (piece) {
+      piece.tools = piece.tools || [];
+      piece.reflection = piece.reflection || "";
+    });
+  });
+
   var ORDER = ["storyboard", "character-design", "concept-art", "game-art", "illustration"];
 
   function slugFromUrl() {
@@ -162,6 +171,15 @@
     document.getElementById("piece-dialog-title").textContent = p.title;
     document.getElementById("piece-dialog-role").textContent = p.role;
     document.getElementById("piece-dialog-desc").textContent = p.description;
+    var extras = document.getElementById("piece-dialog-extras");
+    var hasExtras = (p.tools && p.tools.length) || p.reflection;
+    extras.hidden = !hasExtras;
+    if (hasExtras) {
+      document.getElementById("piece-dialog-tools").innerHTML = (p.tools || []).map(function (tool) {
+        return "<span>" + tool + "</span>";
+      }).join("");
+      document.getElementById("piece-dialog-reflection").textContent = p.reflection || "";
+    }
     document.getElementById("piece-dialog-counter").textContent = (index + 1) + " / " + visible.length;
     if (announce) announcer.textContent = p.title + ", " + p.type + ", " + p.year;
   }
