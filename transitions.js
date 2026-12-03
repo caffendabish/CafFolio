@@ -123,7 +123,7 @@
       if (!document.documentElement.dataset.arrived) choreograph(document.body.dataset.page, true);
     }
     if (innerWidth <= 560) {
-      var cs = document.querySelectorAll(".piece-card");
+      var cs = document.querySelectorAll(".gallery-art");
       for (var i = 6; i < cs.length; i++) cs[i].classList.add("caf-no-deal");
     }
     document.addEventListener("click", function (e) {
