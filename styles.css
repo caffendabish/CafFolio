@@ -624,10 +624,8 @@ html[data-motion="reduced"] body.caf-home-return * { animation: none !important;
 @media (max-width: 560px) { :root { --travel: 10px; } }
 
 /* ================================================================
-   CONTENT PAGES — About / Commission / CafDex
-   Structure only; text is added via the REPLACE comments in the HTML.
+   CONTENT PAGES — shared pieces used by Commission / CafDex
    ================================================================ */
-.about-band { background: var(--dark); }
 .gallery-more-title {
   font-family: var(--font-serif); font-variation-settings: var(--serif-axes);
   font-size: 22px; font-weight: 600; color: var(--dark); margin-bottom: var(--s-4);
@@ -642,18 +640,107 @@ html[data-motion="reduced"] body.caf-home-return * { animation: none !important;
   background: var(--card-fill, var(--card-a)); color: var(--text);
 }
 .more-card__name { font-family: var(--font-serif); font-variation-settings: var(--serif-axes); font-size: 15px; font-weight: 600; }
-.about-content .more-card:nth-child(4n+1) { --card-fill: var(--card-a); }
-.about-content .more-card:nth-child(4n+2) { --card-fill: var(--card-b); }
-.about-content .more-card:nth-child(4n+3) { --card-fill: var(--card-c); }
-.about-content .more-card:nth-child(4n) { --card-fill: var(--card-d); }
-.about-section { margin-bottom: var(--s-7); }
-.about-subhead {
-  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
-  color: var(--dark); margin-top: var(--s-4);
-}
-.about-list { list-style: none; margin: 0; padding: 0; color: var(--text); }
-.about-list li { padding-block: var(--s-2); border-bottom: 1px solid var(--border); }
-.about-media { margin-top: var(--s-4); }
 .cafdex-accent a { color: var(--cafdex); text-decoration: underline; }
+
+/* ================================================================
+   ABOUT PAGE — sky band, self-portrait stepping out of it, text blocks
+   --portrait-overlap is the single dial for the head position.
+   ================================================================ */
+body[data-page="about"] {
+  --band-h: 240px;
+  --portrait-h: clamp(380px, 46vw, 520px);
+  --portrait-overlap: 0px;
+}
+body[data-page="about"] main { position: relative; }
+
+.about-band {
+  min-height: var(--band-h);
+  display: flex; align-items: flex-end;
+  padding-block: var(--s-5) var(--s-4);
+  background: var(--sky); /* grain from .gallery-band::after is kept */
+}
+.about-band .gallery-title { color: var(--dark); }
+
+.about-page { position: relative; padding-block: var(--s-6) var(--s-7); }
+.about-circle {
+  position: absolute;
+  top: 40px;
+  right: max(calc((100vw - var(--max-width)) / 2), var(--s-5));
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: var(--card-b);
+  pointer-events: none;
+  z-index: 1;
+}
+.about-portrait {
+  position: absolute;
+  top: calc(-1 * var(--band-h) + 24px + var(--portrait-overlap));
+  right: max(calc((100vw - var(--max-width)) / 2), var(--s-5));
+  height: var(--portrait-h); width: auto;
+  object-fit: contain; object-position: center top;
+  pointer-events: none;
+  z-index: 3;
+  animation: aboutFade 320ms var(--ease-out) both;
+}
+@keyframes aboutFade { from { opacity: 0; } }
+
+.about-intro { position: relative; z-index: 2; }
+.about-copy { width: 55%; max-width: 52ch; }
+.about-copy p { margin: 0 0 var(--s-4); }
+.about-lead {
+  font-family: var(--font-serif); font-variation-settings: var(--serif-axes);
+  font-size: 18px; line-height: 1.5;
+  color: var(--text);
+}
+.about-copy .about-lead:first-child { font-size: 22px; line-height: 1.4; }
+.about-lead--signature {
+  color: var(--dark); font-weight: 700;
+  margin-top: var(--s-5);
+}
+.about-tools { margin-top: var(--s-5); }
+.about-tools h2 {
+  font-family: var(--font-serif); font-variation-settings: var(--serif-axes);
+  font-size: 22px; font-weight: 600; color: var(--dark);
+  margin: 0 0 var(--s-3);
+}
+.about-tool-list { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.about-tool-list:empty { display: none; }
+.about-tool-list span {
+  padding: 6px var(--s-3);
+  border: 1px solid var(--dark);
+  border-radius: var(--pill);
+  font-size: 13px; color: var(--dark);
+}
+.about-cafdex { margin-top: var(--s-5); font-size: 16px; color: var(--text); }
+.about-cafdex .nav-link--cafdex { padding: 4px var(--s-3); font-size: 14px; }
+.about-cta { margin-top: var(--s-5); }
+
+@media (max-width: 1099px) and (min-width: 900px) {
+  body[data-page="about"] { --portrait-h: 380px; }
+}
+@media (max-width: 899px) and (min-width: 760px) {
+  body[data-page="about"] { --band-h: 220px; --portrait-h: 380px; }
+  .about-copy { width: 58%; }
+}
+@media (max-width: 759px) {
+  body[data-page="about"] {
+    --band-h: 180px;
+    --portrait-h: clamp(340px, 110vw, 430px);
+    --portrait-overlap: 40px; /* keeps the title clear of the head on small screens */
+  }
+  .about-band { align-items: flex-start; padding-block: var(--s-3) var(--s-3); }
+  .about-band .gallery-title { font-size: clamp(30px, 9vw, 42px); }
+  .about-page { padding-top: calc(var(--portrait-h) - var(--band-h) + 24px + var(--portrait-overlap) + var(--s-5)); }
+  .about-circle {
+    left: 50%; right: auto; transform: translateX(-50%);
+    top: 30px;
+    width: 300px; height: 300px;
+  }
+  .about-portrait { left: 50%; right: auto; transform: translateX(-50%); }
+  .about-copy { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait { animation: none; }
+}
 
 

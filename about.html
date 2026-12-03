@@ -37,7 +37,7 @@
         </svg>
       </button>
     </div>
-    <div class="menu-panel" id="mobile-menu">
+    <div class="menu-panel" id="mobile-menu" inert>
       <nav aria-label="Mobile">
         <ul class="nav-list">
           <li><a class="nav-link" href="about.html">About me</a></li>
@@ -49,75 +49,36 @@
   </header>
 
   <main id="main">
-    <section class="gallery-band gallery-band--dark about-band" aria-labelledby="about-title">
+    <section class="gallery-band about-band" aria-labelledby="about-title">
       <div class="container gallery-band-inner">
         <h1 class="gallery-title" id="about-title">About me</h1>
-        <p class="gallery-desc">Many styles. One cinematic eye.</p>
       </div>
     </section>
 
-    <div class="container gallery-content about-content">
-      <section class="about-section" aria-labelledby="statement-title">
-        <h2 class="gallery-more-title" id="statement-title">Personal statement</h2>
-        <!-- REPLACE: paste your personal statement here -->
-      </section>
-
-      <section class="about-section" aria-labelledby="story-title">
-        <h2 class="gallery-more-title" id="story-title">Brand story</h2>
-        <h3 class="about-subhead">Origin</h3>
-        <!-- REPLACE: paste your origin -->
-        <h3 class="about-subhead">Turning point</h3>
-        <!-- REPLACE: paste your turning point -->
-        <h3 class="about-subhead">Promise</h3>
-        <!-- REPLACE: paste your promise -->
-      </section>
-
-      <section class="about-section" aria-labelledby="brand-title">
-        <h2 class="gallery-more-title" id="brand-title">Vision, mission and values</h2>
-        <h3 class="about-subhead">Vision</h3>
-        <!-- REPLACE: paste your vision -->
-        <h3 class="about-subhead">Mission</h3>
-        <!-- REPLACE: paste your mission -->
-        <h3 class="about-subhead">Values</h3>
-        <div class="gallery-more-list">
-          <div class="more-card"><!-- REPLACE: value 1 --></div>
-          <div class="more-card"><!-- REPLACE: value 2 --></div>
-          <div class="more-card"><!-- REPLACE: value 3 --></div>
-          <div class="more-card"><!-- REPLACE: value 4 --></div>
+    <div class="container about-page">
+      <div class="about-circle" aria-hidden="true"></div>
+      <img class="about-portrait" src="assets/AboutMe/SelfPotrait.png" alt="Self-portrait illustration of Caffen" width="1000" height="1416" loading="eager" decoding="async">
+      <section class="about-intro" aria-label="Introduction">
+        <div class="about-copy">
+          <p class="about-lead">Hi, I'm Caffen. I draw characters, worlds and the moments in between: illustration, concept art, game art and character design.</p>
+          <p class="about-lead">It started with creating original characters for my own stories. Then I discovered how many art styles I could pull off, and now I collect them.</p>
+          <p class="about-lead">That's why you'll meet my sona five times on this site: same face, five styles. My work is cinematic with a little mystery in it, and I shape it to fit your story.</p>
+          <p class="about-lead about-lead--signature">Many styles. One cinematic eye.</p>
         </div>
       </section>
 
-      <section class="about-section" aria-labelledby="process-title">
-        <h2 class="gallery-more-title" id="process-title">Process</h2>
-        <div class="gallery-more-list">
-          <div class="more-card"><span class="more-card__name">Sketch</span></div>
-          <div class="more-card"><span class="more-card__name">Thumbnails</span></div>
-          <div class="more-card"><span class="more-card__name">Color</span></div>
-          <div class="more-card"><span class="more-card__name">Final</span></div>
-        </div>
-        <!-- REPLACE: add one short video here — <video controls preload="metadata" poster="assets/about/process-poster.jpg"><source src="assets/about/process.mp4" type="video/mp4"></video> — or a titled YouTube iframe, with a text description beside it -->
-        <div class="about-media" aria-label="Process video slot">
-          <!-- REPLACE: video or titled YouTube embed + short text description -->
+      <section class="about-tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools</h2>
+        <div class="about-tool-list">
+          <span>Clip Studio Paint</span>
+          <span>Adobe Products</span>
+          <span>Procreate</span>
         </div>
       </section>
 
-      <section class="about-section" aria-labelledby="range-title">
-        <h2 class="gallery-more-title" id="range-title">Style range</h2>
-        <div class="gallery-more-list">
-          <div class="more-card"><!-- REPLACE STYLE IMAGE: <img src="assets/about/style-01.jpg" alt="Character in style one"> --></div>
-          <div class="more-card"><!-- REPLACE STYLE IMAGE: <img src="assets/about/style-02.jpg" alt="Character in style two"> --></div>
-          <div class="more-card"><!-- REPLACE STYLE IMAGE: <img src="assets/about/style-03.jpg" alt="Character in style three"> --></div>
-        </div>
-      </section>
+      <p class="about-cafdex">I also code. See my work on <a class="nav-link nav-link--cafdex" href="https://github.com/caffendabish" target="_blank" rel="noopener noreferrer" aria-label="CafDex — coding work on GitHub (opens in a new tab)">CafDex ↗</a></p>
 
-      <section class="about-section" aria-labelledby="skills-title">
-        <h2 class="gallery-more-title" id="skills-title">Skills and tools</h2>
-        <!-- REPLACE: paste your skills and tools -->
-      </section>
-
-      <p style="margin-top: var(--s-6);">
-        <a class="gallery-link" href="mailto:caffendabish@gmail.com?subject=Commission%20enquiry">Commission me ↗</a>
-      </p>
+      <p class="about-cta"><a class="gallery-link" href="mailto:caffendabish@gmail.com?subject=Commission%20enquiry">Commission me ↗</a></p>
     </div>
   </main>
 
@@ -125,9 +86,9 @@
     <div class="container footer-inner">
       <p class="footer-copy">Portfolio2026</p>
       <ul class="social-list" aria-label="Social links">
-        <li><a class="social-link" href="https://instagram.com/" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
-        <li><a class="social-link" href="https://tiktok.com/" aria-label="TikTok (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11a4 4 0 11-4-4"/><path d="M14 3c1 3 3 4 6 4"/></svg></a></li>
-        <li><a class="social-link" href="https://twitter.com/" aria-label="Twitter (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 5.9c-.7.3-1.5.5-2.3.6a4 4 0 001.8-2.2c-.8.5-1.7.8-2.6 1a4 4 0 00-6.9 3.6A11.3 11.3 0 013.2 4.8a4 4 0 001.2 5.3c-.6 0-1.3-.2-1.8-.5v.1a4 4 0 003.2 3.9c-.6.2-1.2.2-1.8.1a4 4 0 003.7 2.8A8 8 0 012 18.2a11.3 11.3 0 006.1 1.8c7.3 0 11.4-6.1 11.4-11.4v-.5A8 8 0 0022 5.9z"/></svg></a></li>
+        <li><a class="social-link" href="https://www.instagram.com/caffendabish?knvt=aXJlNGYwc3l2dnJt" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a class="social-link" href="https://www.tiktok.com/@caffendabish?_r=1&amp;_t=ZS-9BtQuAxHz5Y" aria-label="TikTok (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11a4 4 0 11-4-4"/><path d="M14 3c1 3 3 4 6 4"/></svg></a></li>
+        <li><a class="social-link" href="https://x.com/caffendabish" aria-label="Twitter (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 5.9c-.7.3-1.5.5-2.3.6a4 4 0 001.8-2.2c-.8.5-1.7.8-2.6 1a4 4 0 00-6.9 3.6A11.3 11.3 0 013.2 4.8a4 4 0 001.2 5.3c-.6 0-1.3-.2-1.8-.5v.1a4 4 0 003.2 3.9c-.6.2-1.2.2-1.8.1a4 4 0 003.7 2.8A8 8 0 012 18.2a11.3 11.3 0 006.1 1.8c7.3 0 11.4-6.1 11.4-11.4v-.5A8 8 0 0022 5.9z"/></svg></a></li>
         <li><a class="social-link" href="https://artfight.net/~Caffen" aria-label="Artfight (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z"/><path d="M12 7l5 5-5 5-5-5z"/></svg></a></li>
       </ul>
     </div>
@@ -143,6 +104,7 @@
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         panel.setAttribute("aria-hidden", String(!open));
+        panel.inert = !open;
         var paths = toggle.querySelectorAll("path");
         if (open) { paths[0].setAttribute("d", "M5 5l14 14"); paths[1].setAttribute("d", "M19 5L5 19"); paths[2].setAttribute("d", ""); }
         else { paths[0].setAttribute("d", "M4 6h16"); paths[1].setAttribute("d", "M4 12h16"); paths[2].setAttribute("d", "M4 18h16"); }
